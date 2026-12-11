@@ -15,6 +15,7 @@ jobs:
     # O commit de versão é enviado com GITHUB_TOKEN e não dispara o workflow de novo.
     if: "!startsWith(github.event.head_commit.message, 'chore(release)')"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     outputs:
@@ -56,6 +57,7 @@ jobs:
   publish:
     needs: version
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     permissions:
       contents: write
     strategy:
